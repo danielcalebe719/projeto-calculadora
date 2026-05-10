@@ -1,0 +1,26 @@
+
+CREATE DATABASE IF NOT EXISTS calculadora_db;
+USE calculadora_db;
+
+CREATE TABLE formas_geometricas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(50) NOT NULL,
+    quantidade_medidas INT NOT NULL
+);
+
+INSERT INTO formas_geometricas (nome, quantidade_medidas) VALUES
+('Quadrado', 1),
+('Retângulo', 2),
+('Triângulo', 2),
+('Círculo', 1);
+
+CREATE TABLE historico_calculos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    forma_id INT NOT NULL,
+    medida_1 DECIMAL(10,2) NOT NULL,
+    medida_2 DECIMAL(10,2) NULL,
+    unidade VARCHAR(2) NOT NULL DEFAULT 'cm',
+    resultado_area DECIMAL(10,2) NOT NULL,
+    data_calculo TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+SELECT * FROM historico_calculos
